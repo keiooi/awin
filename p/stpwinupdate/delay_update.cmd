@@ -3,11 +3,11 @@ chcp 65001 >nul
 :menu
 cls
 echo. --------------------------
-echo  ÇëÑ¡Ôñ¹¦ÄÜ:
-echo  1. ÔÝÍ£¸üÐÂÖÁ2999Äê 
-echo  2. »Ö¸´¸üÐÂ
+echo  è¯·é€‰æ‹©åŠŸèƒ½:
+echo  1. æš‚åœæ›´æ–°è‡³2999å¹´ 
+echo  2. æ¢å¤æ›´æ–°
 echo. --------------------------
-set /p choice= ÇëÊäÈëÑ¡Ïî£¨1»ò2£©:
+set /p choice= è¯·è¾“å…¥é€‰é¡¹ï¼ˆ1æˆ–2ï¼‰:
  
   
 if "%choice%"=="1" (
@@ -15,7 +15,7 @@ call :pause_updates
 ) else if "%choice%"=="2" (
 call :resume_updates
 )  else (
-echo ÎÞÐ§µÄÑ¡Ïî£¬ÇëÖØÐÂÊäÈë¡£
+echo æ— æ•ˆçš„é€‰é¡¹ï¼Œè¯·é‡æ–°è¾“å…¥ã€‚
 timeout /t 2 >nul
 goto menu
 )
@@ -24,7 +24,7 @@ pause
 exit
   
 :pause_updates
-echo ÔÝÍ£¸üÐÂ...
+echo æš‚åœæ›´æ–°...
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "FlightSettingsMaxPauseDays" /t REG_DWORD /d 7152 /f
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseFeatureUpdatesStartTime" /t REG_SZ /d "2024-01-01T10:00:52Z" /f
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseFeatureUpdatesEndTime" /t REG_SZ /d "2999-12-01T09:59:52Z" /f
@@ -32,12 +32,12 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "Pa
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseQualityUpdatesEndTime" /t REG_SZ /d "2999-12-01T09:59:52Z" /f
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseUpdatesStartTime" /t REG_SZ /d "2024-01-01T09:59:52Z" /f
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseUpdatesExpiryTime" /t REG_SZ /d "2999-12-01T09:59:52Z" /f
-echo ¸üÐÂÒÑÔÝÍ£¡£
+echo æ›´æ–°å·²æš‚åœã€‚
 timeout /t 2 >nul
 goto :eof
   
 :resume_updates
-echo »Ö¸´Ä¬ÈÏ...
+echo æ¢å¤é»˜è®¤...
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "FlightSettingsMaxPauseDays" /f
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseFeatureUpdatesStartTime" /f
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseFeatureUpdatesEndTime" /f
@@ -45,7 +45,7 @@ reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v 
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseQualityUpdatesEndTime" /f
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseUpdatesStartTime" /f
 reg delete "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v "PauseUpdatesExpiryTime" /f
-echo ÒÑ»Ö¸´Ä¬ÈÏÉèÖÃ¡£
+echo å·²æ¢å¤é»˜è®¤è®¾ç½®ã€‚
 timeout /t 2 >nul
 goto :eof
  
